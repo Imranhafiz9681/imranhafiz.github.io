@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imran hafiz Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Custom scrollbar for a more modern feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* dark:bg-gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; /* dark:bg-gray-700 */
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; /* dark:bg-gray-600 */
+        }
+
+        /* Simple fade-in animation for modal */
+        .modal-fade-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-fade-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.2s ease-out;
+        }
+        .modal-fade-leave-active {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.2s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md shadow-lg">
+        <nav class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Site Name -->
+                <a href="#" class="text-2xl font-bold text-white transition-colors hover:text-indigo-400">
+                    Imran Hafiz
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-indigo-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-indigo-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Gallery</a>
+                    <a href="#about" class="text-gray-300 hover:text-indigo-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="#contact" class="text-gray-300 hover:text-indigo-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed. -->
+                        <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Icon when menu is open. -->
+                        <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu, show/hide based on menu state. -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#gallery" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Gallery</a>
+                <a href="#about" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#contact" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        
+        <!-- Hero Section -->
+        <section id="home" class="relative h-[calc(100vh-5rem)] min-h-[500px] flex items-center justify-center text-center text-white">
+            <!-- Background Image Placeholder -->
+            <div class="absolute inset-0">
+                <img 
+                    src="c:\Users\Apollo Gadget\Downloads\WhatsApp Image 2025-11-02 at 12.18.04_2d02897c.jpg" 
+                    alt="Hero image placeholder" 
+                    class="w-full h-full object-cover opacity-30"
+                    onerror="this.src='https://placehold.co/1920x1080/111827/374151?text=Image+Load+Error'"
+                >
+                <div class="absolute inset-0 bg-gray-900 bg-opacity-60"></div>
+            </div>
+            
+            <!-- Hero Content -->
+            <div class="relative z-10 p-4">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
+                    Capturing Life's Moments
+                </h1>
+                <p class="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8">
+                    Stills that tell a story. Welcome to my world through the lens.
+                </p>
+                <a href="#gallery" class="inline-block bg-indigo-600 text-white font-semibold px-8 py-3 rounded-lg text-lg transition-all duration-300 hover:bg-indigo-700 hover:shadow-lg hover:scale-105 transform">
+                    View My Work
+                </a>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 sm:py-28 bg-gray-900">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Gallery</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        A curated selection of my favorite shots.
+                    </p>
+                </div>
+                
+                <!-- Gallery Grid -->
+                <!-- 
+                    This grid uses a simple column layout. 
+                    For a masonry (Pinterest-style) layout, more complex CSS or a JS library would be needed. 
+                    This column-based approach is robust and responsive.
+                -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    
+                    <!-- Gallery Item 1 (Portrait) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\WhatsApp Image 2025-11-02 at 12.18.04_2d02897c.jpg" 
+                            alt="Portrait photo" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src="c:\Users\Apollo Gadget\Downloads\WhatsApp Image 2025-11-02 at 12.18.04_2d02897c.jpg"
+                            onerror="this.src='https://placehold.co/600x800/222/666?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">City Lights</h3>
+                            <p class="text-gray-300 text-sm">Urban Portraiture</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Gallery Item 2 (Landscape) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\ammu.png" 
+                            alt="Landscape photo" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src=""
+                            onerror="this.src='https://placehold.co/800x600/333/777?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">Mountain's Peak</h3>
+                            <p class="text-gray-300 text-sm">Nature</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 (Square) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\ammu.png" 
+                            alt="Detail shot" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src="c:\Users\Apollo Gadget\Downloads\ammu.png"
+                            onerror="this.src='https://placehold.co/600x600/2a2a2a/777?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">Morning Dew</h3>
+                            <p class="text-gray-300 text-sm">Macro</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4 (Landscape) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\ammu.png" 
+                            alt="Event photo" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src="c:\Users\Apollo Gadget\Downloads\ammu.png"
+                            onerror="this.src='https://placehold.co/800x600/3a3a3a/888?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">The Vow</h3>
+                            <p class="text-gray-300 text-sm">Weddings</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 5 (Portrait) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\family.jpg" 
+                            alt="Candid photo" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src="c:\Users\Apollo Gadget\Downloads\family.jpg"
+                            onerror="this.src='https://placehold.co/600x800/1e1e1e/555?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">Street Style</h3>
+                            <p class="text-gray-300 text-sm">Lifestyle</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 6 (Landscape) -->
+                    <div class="group relative rounded-lg overflow-hidden cursor-pointer shadow-lg">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\family.jpg" 
+                            alt="Architecture photo" 
+                            class="gallery-img w-full h-full object-cover transform transition-all duration-500 ease-in-out group-hover:scale-110"
+                            data-src="c:\Users\Apollo Gadget\Downloads\family.jpg"
+                            onerror="this.src='https://placehold.co/800x600/2c2c2c/777?text=Error'"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-500 ease-in-out"></div>
+                        <div class="absolute bottom-0 left-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-in-out transform translate-y-4 group-hover:translate-y-0">
+                            <h3 class="text-white text-xl font-semibold">Glass & Steel</h3>
+                            <p class="text-gray-300 text-sm">Architecture</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 sm:py-28 bg-gray-800">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                    <!-- Profile Image Placeholder -->
+                    <div class="w-full md:w-1/3 flex-shrink-0">
+                        <img 
+                            src="c:\Users\Apollo Gadget\Downloads\WhatsApp Image 2025-11-02 at 12.18.04_2d02897c.jpg" 
+                            alt="Portrait of Alex" 
+                            class="rounded-lg w-64 h-64 sm:w-80 sm:h-80 mx-auto object-cover border-4 border-indigo-500 shadow-2xl"
+                            onerror="this.src='https://placehold.co/600x600/37451/9ca3af?text=Alex'"
+                        >
+                    </div>
+                    <!-- About Text -->
+                    <div class="w-full md:w-2/3 text-center md:text-left">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">About Me</h2>
+                        <p class="text-lg text-gray-300 mb-4 leading-relaxed">
+                            Hello! I'm Imran hafiz, a passionate photographer based in Bangladesh. My journey started with a simple film camera, and since then, I've been obsessed with capturing the fleeting moments that make life so special.
+                        </d>
+                        <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                            Whether it's the raw emotion of a wedding, the serene beauty of a landscape, or the vibrant energy of a city street, I strive to create images that are both authentic and artistic. My goal is to tell your story, one frame at a time.
+                        </p>
+                        <a href="#contact" class="inline-block bg-transparent border-2 border-indigo-500 text-indigo-400 font-semibold px-8 py-3 rounded-lg text-lg transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg">
+                            Let's Connect
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 sm:py-28 bg-gray-900">
+            <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Get In Touch</h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                        Have a project in mind or just want to say hi? I'd love to hear from you.
+                    </p>
+                </div>
+                
+                <!-- Contact Form -->
+                <form id="contact-form" class="space-y-6" action="https://formspree.io/f/mzzkyrqo" method="POST">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                        <input type="text" name="name" id="name" required class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                        <input type="email" name="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                        <textarea name="message" id="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="inline-block bg-indigo-600 text-white font-semibold px-10 py-3 rounded-lg text-lg transition-all duration-300 hover:bg-indigo-700 hover:shadow-lg hover:scale-105 transform">
+                            Send Message
+                        </button>
+                    </div>
+                    <!-- Form submission message -->
+                    <p id="form-status" class="text-center text-green-400 mt-4"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+                <!-- Social Media Links -->
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M12.315 2c-2.43 0-2.784.011-3.808.06-1.064.049-1.791.218-2.427.465a4.902 4.902 0 00-1.772 1.153 4.902 4.902 0 00-1.153 1.772c-.247.636-.416 1.363-.465 2.427C2.011 9.216 2 9.57 2 12.001c0 2.43.011 2.784.06 3.808.049 1.064.218 1.791.465 2.427a4.902 4.902 0 001.153 1.772 4.902 4.902 0 001.772 1.153c.636.247 1.363.416 2.427.465C9.216 21.989 9.57 22 12.001 22c2.43 0 2.784-.011 3.808-.06 1.064-.049 1.791-.218 2.427-.465a4.902 4.902 0 001.772-1.153 4.902 4.902 0 001.153-1.772c.247-.636.416-1.363.465-2.427C21.989 14.784 22 14.43 22 12.001c0-2.43-.011-2.784-.06-3.808-.049-1.064-.218-1.791-.465-2.427a4.902 4.902 0 00-1.153-1.772 4.902 4.902 0 00-1.772-1.153c-.636-.247-1.363-.416-2.427-.465C14.784 2.011 14.43 2 12.001 2h.314zM12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 8.468a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666zm5.338-9.87a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+                <!-- Copyright -->
+                <p class="text-gray-400 text-sm">
+                    &copy; <span id="current-year"></span> Alex Capture. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 z-[60] bg-black bg-opacity-80 p-4 sm:p-8 flex items-center justify-center hidden" role="dialog" aria-modal="true">
+        <!-- Modal Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative z-10 w-full max-w-4xl max-h-full">
+            <img 
+                id="modal-image" 
+                src="" 
+                alt="Enlarged gallery image" 
+                class="w-full h-auto max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            >
+        </div>
+        
+        <!-- Close Button -->
+        <button id="modal-close-button" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 text-white bg-gray-800 bg-opacity-50 rounded-full p-2 hover:bg-opacity-75 transition-all" aria-label="Close image view">
+            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            menuButton.addEventListener('click', () => {
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            // --- Smooth Scrolling for Nav Links ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Don't prevent default for non-anchor links
+                    if (this.getAttribute('href') === '#') {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        return;
+                    }
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // --- Footer: Set Current Year ---
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            
+            // --- Image Modal ---
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            const modalCloseButton = document.getElementById('modal-close-button');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const galleryImages = document.querySelectorAll('.gallery-img');
+            
+            const openModal = (src) => {
+                modalImg.src = src;
+                modal.classList.remove('hidden');
+                modal.classList.remove('modal-fade-leave-active');
+                modal.classList.add('modal-fade-enter', 'modal-fade-enter-active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            };
+            
+            const closeModal = () => {
+                modal.classList.add('modal-fade-leave-active');
+                modal.classList.remove('modal-fade-enter', 'modal-fade-enter-active');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modalImg.src = ""; // Clear src
+                }, 200); // Match transition duration
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            };
+            
+            galleryImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    const highResSrc = img.getAttribute('data-src') || img.src;
+                    openModal(highResSrc);
+                });
+            });
+            
+            modalCloseButton.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', closeModal);
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
